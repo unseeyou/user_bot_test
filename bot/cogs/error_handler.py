@@ -1,6 +1,7 @@
 import logging
 from contextlib import suppress
 
+import discord.errors
 from discord import Color, Embed, Interaction, InteractionResponded
 from discord.app_commands.errors import (
     AppCommandError,
@@ -99,7 +100,7 @@ class ErrorHandler(Cog):
         interaction: Interaction,
         error: AppCommandError,
     ) -> None:
-        with suppress(InteractionResponded):
+        with suppress(InteractionResponded, discord.errors.NotFound):
             await interaction.response.defer()
 
         embed = ErrorEmbed(error)
@@ -109,9 +110,11 @@ class ErrorHandler(Cog):
 
         await self.create_embed(error, embed)
 
-        await interaction.followup.send(
-            embed=embed,
-        )
+        with suppress(discord.errors.NotFound):
+            self.bot.logger.debug(error)
+            await interaction.followup.send(
+                embed=embed,
+            )
 
         if embed.internal:
             self.bot.logger.exception(error)

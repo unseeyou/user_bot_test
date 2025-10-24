@@ -1,6 +1,5 @@
 import logging
 
-import aiosqlite
 import discord
 from discord.ext import commands
 from rich.logging import RichHandler
@@ -28,12 +27,11 @@ def configure_logging() -> None:
 class Bot(commands.Bot):
     def __init__(self) -> None:
         intents = discord.Intents.default()
-
         super().__init__(
             command_prefix="?",
             intents=intents,
             case_insensitive=True,
-            allowed_contexts=discord.app_commands.AppCommandContext(guild=True, dm_channel=True, user=True),
+            allowed_contexts=discord.app_commands.AppCommandContext(guild=True, dm_channel=True, private_channel=True),
             activity=discord.Activity(
                 type=discord.ActivityType.watching,
                 name="you all the time",

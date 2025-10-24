@@ -28,11 +28,12 @@ class CheckMemory(commands.Cog):
         self.bot = bot
         self.previous_usage = -1.0
 
-    @app_commands.command(name="memory", aliases=["ram", "getram", "getmem", "mem"])
-    async def _memory(self, ctx: commands.Context) -> None:
+    @app_commands.command(name="memory", description="check the current memory usage of the bot")
+    @app_commands.allowed_installs(users=True, guilds=False)
+    async def _memory(self, inter: discord.Interaction) -> None:
         embed = DevEmbed(self.previous_usage)
         self.previous_usage = embed.mem_used
-        await ctx.send(embed=embed)
+        await inter.response.send_message(embed=embed)
 
 
 async def setup(bot: Bot) -> None:

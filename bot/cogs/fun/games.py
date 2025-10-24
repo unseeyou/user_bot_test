@@ -117,6 +117,7 @@ class Coms(commands.Cog):
     game = app_commands.Group(name="game", description="Game commands")
 
     @game.command(name="tictactoe", description="a tic tac toe 1v1")
+    @app_commands.allowed_installs(users=True, guilds=False)
     async def tictactoe(self, interaction: discord.Interaction, opponent: discord.Member) -> None:
         """A tic tac toe 1v1"""
         embed = discord.Embed(
