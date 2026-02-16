@@ -55,7 +55,7 @@ class XKCDView(View):
         for child in self.children:
             child.disabled = True
         msg = self.msg
-        await msg.edit(view=button.view, embeds=msg.embeds)
+        await msg.edit(view=button.view)
         await inter.followup.send("\u200b")
         await inter.delete_original_response()
         self.stop()
